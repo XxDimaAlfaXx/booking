@@ -1,0 +1,15 @@
+from django.shortcuts import render
+from .models import Apartment
+
+def home(request):
+    apartments = Apartment.objects.all()
+    return render(request, 'home.html', {'apartments': apartments})
+
+
+def apartment_page(request, apartment_id):
+    apartment = Apartment.objects.get(id=apartment_id)
+    return render(request, 'apartment_page.html', {'apartment': apartment})
+
+def apartment_page(request, apartment_id):
+    apartment = Apartment.objects.get(id=apartment_id)
+    return render(request, 'apartment_page.html', {'apartment': apartment})

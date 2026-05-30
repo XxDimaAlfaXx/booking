@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <h1>Booking</h1>
+    {% for apart in apartments %}
+        <div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+    <div class="col-md-4">
+        {% if apart.image %}
+            <img src="{{apart.image.url}}" class="img-fluid rounded-start" alt="...">
+        {% endif %}
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">{{ apart.name }}</h5>
+        <p class="card-text">{{ apart.location }}</p>
+        <span class="fw-bold text-primary">{{ apart.price }} грн</span>
+        <p class="card-text">{{ apart.type_room }}</p>
+        <a class="stretcheed-link" href="{% url 'apartment_page' apart.id %}">View Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    {% endfor %}
+{% endblock content %}

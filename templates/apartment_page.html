@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{{ apartment.name }}</h1>
+    <h3>{{ apartment.location }}</h3>
+    <h5>{{ apartment.price }} грн</h5>
+    <p>{{ apartment.type_room }}</p>
+    <p>
+        {% if apartment.image %}
+            <img src="{{ apartment.image.url }}" class="img-fluid" alt="...">
+        {% endif %}
+    </p>
+{% endblock content %}
+
